@@ -4,17 +4,20 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Pala
+  - Pa
   - ParedDerecha
   - ParedIzquierda
-  - ParedSuperior
-  - ParedInferior
-  - Ladrillo-Naranja
-  - Ladrillo-Amarillo
+  - ParedArriba
+  - ParedAbajo
   - Ladrillo-Rojo
+  - Ladrillo-Naranja
   - Ladrillo-Verde
-  - Ladrillo-Indestructible
-  - Ladrillo-Atravesable
+  - Ladrillo-Amarillo
+  - pala
+  - ladrillo
+  - score
+  - indestructiible
+  - lives
   layers:
   - Default
   - TransparentFX

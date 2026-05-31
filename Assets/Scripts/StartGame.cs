@@ -1,15 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Security.AccessControl;
+using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-
 public class StartGame : MonoBehaviour
 {
-    [SerializeField] AudioSource sfx;
-    [SerializeField] Transform pala;
-    [SerializeField] GameObject pelota;
-    [SerializeField] float duration;
+
+    [SerializeField] Transform pala; 
+    [SerializeField] GameObject pelota; 
+    [SerializeField] float duration; 
 
     void Start()
     {
@@ -18,21 +19,18 @@ public class StartGame : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
+        if(Input.GetKeyDown(KeyCode.Space)){
             StartCoroutine("StartNextLevel");
         }
     }
 
-    IEnumerator StartNextLevel()
-    {
-        Vector3 scaleStart = pala.localScale;
+    IEnumerator StartNextLevel(){
+        Vector3 scaleStart = pala.localScale; 
         Vector3 scaleEnd = new Vector3(0, scaleStart.y, scaleStart.z);
 
-        float t = 0;
-        while (t < duration)
-        {
-            t += Time.deltaTime;
+        float t = 0; 
+        while(t< duration){
+            t += Time.deltaTime; 
             pala.localScale = Vector3.Lerp(scaleStart, scaleEnd, t / duration);
             yield return null;
         }
